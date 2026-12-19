@@ -1,0 +1,24 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const ENTRY = "Stop drooling, start dreaming: tonight you finally tell them the truth, then wake up brave enough to say it again.";
+
+const MIN_CHARS = 1;
+const MAX_CHARS = 140;
+
+if (ENTRY.trim().length === 0) throw new Error("Entry must not be blank");
+if (ENTRY.length < MIN_CHARS || ENTRY.length > MAX_CHARS) {
+  throw new Error(`Entry is ${ENTRY.length} chars, outside the ${MIN_CHARS}-${MAX_CHARS} gate`);
+}
+if (ENTRY.includes("\n")) throw new Error("Entry must be a single line");
+if (!ENTRY.endsWith(".")) throw new Error("Entry must finish with a period");
+
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outputDir, { recursive: true });
+const outputPath = join(outputDir, "entry.txt");
+writeFileSync(outputPath, ENTRY, "utf8");
+
+const readBack = readFileSync(outputPath, "utf8");
+if (readBack !== ENTRY) throw new Error("Read-back verification failed");
+
+console.log(`Wrote ${ENTRY.length} chars to ${outputPath} (gate ${MIN_CHARS}-${MAX_CHARS})`);
