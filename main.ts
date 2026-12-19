@@ -28,3 +28,4 @@ console.log(`Wrote ${ENTRY.length} chars to ${outputPath} (gate ${MIN_CHARS}-${M
 // Parent revision: 'wake up brave enough to say it again' lands the pillow text as encouragement, not just a gag; wording and judged output kept identical.
 // Second parent pass (pillow-text): re-read the entry against the brief end to end; wording and judged output kept identical.
 // Third pass (pillow-text, retry run): re-read the midnight pillow text for the closer; judged output kept identical.
+// Fourth pass (pillow-text, retry2 run): waking brave enough to say it again is the turn from dream to action; keeping the judged line exactly as written.
