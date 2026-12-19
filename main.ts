@@ -1,6 +1,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+// Wording choice: "stop drooling" proves the pillow knows its sleeper
+// intimately, and ending on "say it again" makes the dream about courage
+// the next morning, not just a confession that evaporates at waking.
 const ENTRY = "Stop drooling, start dreaming: tonight you finally tell them the truth, then wake up brave enough to say it again.";
 
 const MIN_CHARS = 1;
